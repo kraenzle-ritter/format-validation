@@ -6,6 +6,12 @@ All notable changes to this package are documented here. The format follows
 
 ## [Unreleased]
 
+## [0.1.1] - 2026-12-06
+
+### Changed
+- Tests: the PDF with an embedded file and a turned page is a fixture made by `make-pdfs.py` (`attached.pdf`), no longer made by qpdf during the test; on the CI runner qpdf 12.3 could not read the attachment from the temporary folder.
+- README: badges for CI, version, downloads, license and PHP.
+
 ## [0.1.0] - 2026-12-06
 
 ### Added

@@ -7,6 +7,12 @@
   </picture>
 </p>
 
+[![CI](https://github.com/kraenzle-ritter/format-validation/actions/workflows/ci.yml/badge.svg)](https://github.com/kraenzle-ritter/format-validation/actions/workflows/ci.yml)
+[![Latest Version](https://img.shields.io/packagist/v/kraenzle-ritter/format-validation)](https://packagist.org/packages/kraenzle-ritter/format-validation)
+[![Downloads](https://img.shields.io/packagist/dt/kraenzle-ritter/format-validation)](https://packagist.org/packages/kraenzle-ritter/format-validation)
+[![License](https://img.shields.io/github/license/kraenzle-ritter/format-validation)](LICENSE)
+[![PHP Version](https://img.shields.io/badge/PHP-8.2%2B-blue)](https://www.php.net/)
+
 Its animal is a koala: it sits still and looks closely at every leaf.
 
 Is a file what it says, and is it intact? Each file is checked with the tool of its format group and the outcome returned; recording it, and refusing a file at ingest, is the caller's work. Used by Anton and Lotte (Kraenzle & Ritter), which kept a copy each before (anton#674, NDSA Cn-2.1).
