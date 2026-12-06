@@ -44,10 +44,7 @@ final class PdfAndAvCharacteristicsTest extends TestCase
     public function test_an_embedded_file_and_a_rotated_page(): void
     {
         $this->requirePoppler();
-        $xml = $this->file('data.xml', "<a/>\n");
-        $pdf = $this->workDir.'/attached.pdf';
-        exec('qpdf '.escapeshellarg($this->fixture('correct.pdf')).' --add-attachment '.escapeshellarg($xml).' -- --rotate=+90:1 '.escapeshellarg($pdf).' 2>&1', $output, $exit);
-        $this->assertFileExists($pdf, 'qpdf exit '.$exit.': '.implode("\n", $output));
+        $pdf = $this->fixture('attached.pdf');
 
         $facts = (new PdfCharacteristics)->measure($pdf, 60)['facts'];
 

@@ -9,6 +9,8 @@
   one row down, without an error. Only for telling JBIG2 images apart.
 - corrupted-pdf.pdf: correct.pdf whose page tree cannot be found and whose
   cross-reference table is damaged; qpdf gives up on it.
+- attached.pdf: correct.pdf with an XML file attached and its first page
+  turned by 90 degrees (embedded files, rotated and landscape pages).
 - last_page_corrupted.pdf: two pages of CCITT G4 images; the second image's
   data is damaged, so it renders only partly (pdftocairo reports CCITTFax).
 
@@ -120,6 +122,14 @@ def corrupted_pdf(work: str) -> None:
     open('corrupted-pdf.pdf', 'wb').write(bytes(data))
 
 
+def attached_pdf() -> None:
+    with pikepdf.open('correct.pdf') as pdf:
+        pdf.attachments['data.xml'] = pikepdf.AttachedFileSpec(pdf, b'<a/>\n', mime_type='text/xml')
+        pdf.pages[0].Rotate = 90
+        strip_metadata(pdf, 'Protokoll 1912 with an attachment (test fixture)')
+        pdf.save('attached.pdf', deterministic_id=True)
+
+
 def last_page_corrupted_pdf(work: str) -> None:
     images = []
     for number, text in enumerate(PAGES, 1):
@@ -143,4 +153,5 @@ if __name__ == '__main__':
         correct_pdf(work)
         jbig2_pdf(work)
         corrupted_pdf(work)
+        attached_pdf()
         last_page_corrupted_pdf(work)
