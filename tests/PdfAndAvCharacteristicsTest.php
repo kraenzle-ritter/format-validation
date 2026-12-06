@@ -46,8 +46,8 @@ final class PdfAndAvCharacteristicsTest extends TestCase
         $this->requirePoppler();
         $xml = $this->file('data.xml', "<a/>\n");
         $pdf = $this->workDir.'/attached.pdf';
-        exec('qpdf '.escapeshellarg($this->fixture('correct.pdf')).' --add-attachment '.escapeshellarg($xml).' -- --rotate=+90:1 '.escapeshellarg($pdf).' 2>/dev/null');
-        $this->assertFileExists($pdf);
+        exec('qpdf '.escapeshellarg($this->fixture('correct.pdf')).' --add-attachment '.escapeshellarg($xml).' -- --rotate=+90:1 '.escapeshellarg($pdf).' 2>&1', $output, $exit);
+        $this->assertFileExists($pdf, 'qpdf exit '.$exit.': '.implode("\n", $output));
 
         $facts = (new PdfCharacteristics)->measure($pdf, 60)['facts'];
 
