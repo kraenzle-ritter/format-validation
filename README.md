@@ -1,5 +1,12 @@
 # kraenzle-ritter/format-validation
 
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="art/koala-dark.png">
+    <img src="art/koala.png" alt="A koala clinging to a branch, drawn in the style of a wood engraving" width="240">
+  </picture>
+</p>
+
 Its animal is a koala: it sits still and looks closely at every leaf.
 
 Is a file what it says, and is it intact? Each file is checked with the tool of its format group and the outcome returned; recording it, and refusing a file at ingest, is the caller's work. Used by Anton and Lotte (Kraenzle & Ritter), which kept a copy each before (anton#674, NDSA Cn-2.1).
