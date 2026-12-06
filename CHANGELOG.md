@@ -1,0 +1,20 @@
+# Changelog
+
+All notable changes to this package are documented here. The format follows
+[Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versions follow
+[Semantic Versioning](https://semver.org/).
+
+## [Unreleased]
+
+## [0.1.0] - 2026-12-06
+
+### Added
+- Format validation and characteristics, moved out of Anton (`Anton\Services\Formats`, `Anton\Helpers\PdfValidator`) and Lotte (`App\Formats`), which had each kept a copy: `FormatValidation` (validate by format group, consistency of extension, content and PRONOM id, `mimeOf()`), `StructuralValidation` (text, CSV, XML, JSON, OOXML, ODF, DOC/XLS/PPT with LibreOffice and its import filters, ZIP/TAR/GZ), `PdfValidator` and `PdfValidationResult` (qpdf, pdftocairo, MuPDF as second opinion; `timeoutFor()` grows with the file, anton#869), `PdfCharacteristics`, `TextCharacteristics`, `AvCharacteristics`, `AvFormats`, `CameraRaw`.
+- `Tools`: where each tool is, a configured path or the PATH; replaces the copies' own lookups and `PdfValidator::clearBinaryCache()` (`Tools::reset()`).
+- `FormatValidationServiceProvider`: tool paths from `config('format-validation.binaries')`, timeouts from `format-validation.timeout` and `deep_timeout`, the application's log.
+
+- Test fixtures of our own: the PDFs are made by `tests/fixtures/make-pdfs.py` (a scan with an OCR layer, a damaged one, a damaged CCITT page, a JBIG2 page) instead of scans from a holding.
+
+### Changed (against the copies in Anton and Lotte)
+- `FormatValidation` takes its timeouts, logger and helpers through its constructor; `enabled()`, `atIngest()` and `record()` stay in the applications, as does refusing an invalid file at ingest.
+- `TextCharacteristics::iconvName()` takes the recorded characteristics (an array), not a medium.

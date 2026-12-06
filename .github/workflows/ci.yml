@@ -1,0 +1,38 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+
+    strategy:
+      matrix:
+        php: ['8.2', '8.3', '8.4']
+
+    name: PHP ${{ matrix.php }}
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ matrix.php }}
+          tools: composer:v2
+          coverage: none
+
+      - run: composer validate --strict
+
+      - run: composer update --prefer-dist --no-progress
+
+      - name: Install the tools the checks call
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -y -q qpdf poppler-utils mupdf-tools imagemagick libtiff-tools ffmpeg file unzip libreoffice-writer-nogui libreoffice-calc-nogui libreoffice-impress-nogui
+
+      - run: composer test
+
+      - run: composer analyse

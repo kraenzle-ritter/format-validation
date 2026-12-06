@@ -1,0 +1,52 @@
+{
+  "name": "kraenzle-ritter/format-validation",
+  "description": "Is a file what it says, and intact? Format validation and characteristics for digital preservation: PDF (qpdf, veraPDF, MuPDF), images, audio and video, text, office documents and packages, each with the tool of its format group.",
+  "type": "library",
+  "license": "MIT",
+  "keywords": ["archives", "digital-preservation", "format-validation", "pdf", "pdfa", "verapdf", "qpdf", "characteristics", "laravel"],
+  "authors": [
+    { "name": "Kraenzle & Ritter", "email": "info@k-r.ch" }
+  ],
+  "require": {
+    "php": "^8.2",
+    "ext-zip": "*",
+    "ext-xmlreader": "*",
+    "psr/log": "^3.0",
+    "symfony/mime": "^7.0|^8.0",
+    "symfony/process": "^7.0|^8.0"
+  },
+  "require-dev": {
+    "illuminate/support": "^12.0|^13.0",
+    "orchestra/testbench": "^10.0|^11.0",
+    "phpunit/phpunit": "^11.0|^12.0",
+    "larastan/larastan": "^3.0",
+    "laravel/pint": "^1.0"
+  },
+  "suggest": {
+    "illuminate/support": "The service provider takes tool paths and timeouts from config('format-validation')"
+  },
+  "autoload": {
+    "psr-4": {
+      "KraenzleRitter\\FormatValidation\\": "src/"
+    }
+  },
+  "autoload-dev": {
+    "psr-4": {
+      "KraenzleRitter\\FormatValidation\\Tests\\": "tests/"
+    }
+  },
+  "extra": {
+    "laravel": {
+      "providers": [
+        "KraenzleRitter\\FormatValidation\\FormatValidationServiceProvider"
+      ]
+    }
+  },
+  "scripts": {
+    "test": "phpunit",
+    "analyse": "phpstan analyse",
+    "format": "pint"
+  },
+  "minimum-stability": "stable",
+  "prefer-stable": true
+}
