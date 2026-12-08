@@ -6,6 +6,8 @@ All notable changes to this package are documented here. The format follows
 
 ## [Unreleased]
 
+## [0.1.2] - 2026-12-08
+
 ### Fixed
 - `Tools::find()` no longer starts a process. Symfony's ExecutableFinder fell back to `command -v` in a shell for a tool it did not find; under load such a fork failed and the tool was taken for missing (anton, lindau media-53). The lookup asks `is_executable()` in each directory of the PATH.
 - `Tools::find()` also looks in `/usr/local/bin`, `/usr/bin` and `/bin` after the PATH (`Tools::UsualDirectories`). Cron runs a job with `/usr/bin:/bin`, which left out a self-built ImageMagick in `/usr/local/bin`.
